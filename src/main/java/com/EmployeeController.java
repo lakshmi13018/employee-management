@@ -5,16 +5,42 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 @Controller
 public class EmployeeController {
 
     private ArrayList<Employee> employees = new ArrayList<>();
 
-    // Display all employees
+    // Display dashboard
     @GetMapping("/")
     public String home(Model model) {
+
+        double totalSalary = 0;
+
+        Set<String> departments = new HashSet<>();
+
+        for (Employee employee : employees) {
+            totalSalary += employee.getSalary();
+
+            if (employee.getDepartment() != null &&
+                !employee.getDepartment().trim().isEmpty()) {
+                departments.add(employee.getDepartment().trim());
+            }
+        }
+
+        int totalEmployees = employees.size();
+
+        double averageSalary = totalEmployees > 0
+                ? totalSalary / totalEmployees : 0;
+
         model.addAttribute("employees", employees);
+        model.addAttribute("totalEmployees", totalEmployees);
+        model.addAttribute("totalSalary", totalSalary);
+        model.addAttribute("totalDepartments", departments.size());
+        model.addAttribute("averageSalary", averageSalary);
+
         return "index";
     }
 
@@ -83,4 +109,3 @@ public class EmployeeController {
         return "redirect:/";
     }
 }
-
