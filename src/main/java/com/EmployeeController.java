@@ -1,5 +1,5 @@
 
-package com.employee;
+package com.employee.management;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

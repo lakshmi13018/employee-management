@@ -1,5 +1,5 @@
 
-package com.employee;
+package com.employee.management;
 
 public class Employee {
 
